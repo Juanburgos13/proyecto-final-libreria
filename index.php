@@ -116,7 +116,7 @@ include 'includes/navbar.php';
 
             </p>
 
-            <a href="comentarios.php" class="btn btn-outline-info">
+            <a href="comentarios.php" class="btn btn-info">
 
                 Ver comentarios
 
@@ -135,11 +135,6 @@ include 'includes/navbar.php';
             <i class="bi bi-envelope-paper display-3 text-danger"></i>
 
             <h4 class="mt-3">Contacto</h4>
-<p class="text-muted">
-
-    Envíanos tus dudas, comentarios o sugerencias.
-
-</p>
 
             <p class="text-muted">
 
