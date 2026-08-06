@@ -26,21 +26,23 @@ include 'includes/navbar.php';
     </div>
 </section>
 
-<div class="container mt-5">
-
-  <div class="row text-center mb-5">
+<div class="row text-center mb-5">
 
     <!-- Libros -->
 
     <div class="col-lg-3 col-md-6 mb-4">
 
-        <div class="card p-4 h-100 text-center">
+        <div class="card shadow-sm border-0 p-4 h-100 text-center">
 
             <i class="bi bi-book display-3 text-primary"></i>
 
-            <h4 class="mt-3">Libros</h4>
+            <h4 class="mt-3">
 
-            <h2 class="text-primary">
+                Libros
+
+            </h4>
+
+            <h2 class="text-primary fw-bold">
 
                 <?= $totalLibros ?>
 
@@ -52,7 +54,7 @@ include 'includes/navbar.php';
 
             </p>
 
-            <a href="libros.php" class="btn btn-primary">
+            <a href="libros.php" class="btn btn-primary mt-auto">
 
                 Ver catálogo
 
@@ -66,13 +68,17 @@ include 'includes/navbar.php';
 
     <div class="col-lg-3 col-md-6 mb-4">
 
-        <div class="card p-4 h-100 text-center">
+        <div class="card shadow-sm border-0 p-4 h-100 text-center">
 
             <i class="bi bi-people display-3 text-success"></i>
 
-            <h4 class="mt-3">Autores</h4>
+            <h4 class="mt-3">
 
-            <h2 class="text-success">
+                Autores
+
+            </h4>
+
+            <h2 class="text-success fw-bold">
 
                 <?= $totalAutores ?>
 
@@ -84,7 +90,7 @@ include 'includes/navbar.php';
 
             </p>
 
-            <a href="autores.php" class="btn btn-success">
+            <a href="autores.php" class="btn btn-success mt-auto">
 
                 Ver autores
 
@@ -98,13 +104,17 @@ include 'includes/navbar.php';
 
     <div class="col-lg-3 col-md-6 mb-4">
 
-        <div class="card p-4 h-100 text-center">
+        <div class="card shadow-sm border-0 p-4 h-100 text-center">
 
             <i class="bi bi-chat-left-text display-3 text-info"></i>
 
-            <h4 class="mt-3">Comentarios</h4>
+            <h4 class="mt-3">
 
-            <h2 class="text-info">
+                Comentarios
+
+            </h4>
+
+            <h2 class="text-info fw-bold">
 
                 <?= $totalComentarios ?>
 
@@ -116,7 +126,7 @@ include 'includes/navbar.php';
 
             </p>
 
-            <a href="comentarios.php" class="btn btn-info">
+            <a href="comentarios.php" class="btn btn-info text-white mt-auto">
 
                 Ver comentarios
 
@@ -130,11 +140,21 @@ include 'includes/navbar.php';
 
     <div class="col-lg-3 col-md-6 mb-4">
 
-        <div class="card p-4 h-100 text-center">
+        <div class="card shadow-sm border-0 p-4 h-100 text-center">
 
             <i class="bi bi-envelope-paper display-3 text-danger"></i>
 
-            <h4 class="mt-3">Contacto</h4>
+            <h4 class="mt-3">
+
+                Contacto
+
+            </h4>
+
+            <h2 class="text-danger fw-bold">
+
+                <i class="bi bi-send-fill"></i>
+
+            </h2>
 
             <p class="text-muted">
 
@@ -142,7 +162,7 @@ include 'includes/navbar.php';
 
             </p>
 
-            <a href="contacto.php" class="btn btn-danger">
+            <a href="contacto.php" class="btn btn-danger mt-auto">
 
                 Contactar
 
