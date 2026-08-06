@@ -6,6 +6,8 @@ $totalLibros = $conexion->query("SELECT COUNT(*) FROM titulos")->fetchColumn();
 
 $totalAutores = $conexion->query("SELECT COUNT(*) FROM autores")->fetchColumn();
 
+$totalComentarios = $conexion->query("SELECT COUNT(*) FROM contacto")->fetchColumn();
+
 include 'includes/header.php';
 include 'includes/navbar.php';
 
@@ -26,92 +28,153 @@ include 'includes/navbar.php';
 
 <div class="container mt-5">
 
-    <div class="row text-center mb-5">
+  <div class="row text-center mb-5">
 
-        <div class="col-md-4">
+    <!-- Libros -->
 
-    <div class="card p-4 text-center">
+    <div class="col-lg-3 col-md-6 mb-4">
 
-        <i class="bi bi-book display-3 text-primary"></i>
+        <div class="card p-4 h-100 text-center">
 
-        <h4 class="mt-3">Libros</h4>
+            <i class="bi bi-book display-3 text-primary"></i>
 
-        <h2 class="text-primary">
-            <?= $totalLibros ?>
-        </h2>
+            <h4 class="mt-3">Libros</h4>
 
-        <p class="text-muted">
-            Libros registrados en la biblioteca.
-        </p>
+            <h2 class="text-primary">
 
-        <a href="libros.php" class="btn btn-primary">
-            Ver catálogo
-        </a>
+                <?= $totalLibros ?>
+
+            </h2>
+
+            <p class="text-muted">
+
+                Libros registrados en la biblioteca.
+
+            </p>
+
+            <a href="libros.php" class="btn btn-primary">
+
+                Ver catálogo
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Autores -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card p-4 h-100 text-center">
+
+            <i class="bi bi-people display-3 text-success"></i>
+
+            <h4 class="mt-3">Autores</h4>
+
+            <h2 class="text-success">
+
+                <?= $totalAutores ?>
+
+            </h2>
+
+            <p class="text-muted">
+
+                Autores registrados en la biblioteca.
+
+            </p>
+
+            <a href="autores.php" class="btn btn-success">
+
+                Ver autores
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Comentarios -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card p-4 h-100 text-center">
+
+            <i class="bi bi-chat-left-text display-3 text-info"></i>
+
+            <h4 class="mt-3">Comentarios</h4>
+
+            <h2 class="text-info">
+
+                <?= $totalComentarios ?>
+
+            </h2>
+
+            <p class="text-muted">
+
+                Comentarios recibidos por los usuarios.
+
+            </p>
+
+            <a href="comentarios.php" class="btn btn-outline-info">
+
+                Ver comentarios
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Contacto -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card p-4 h-100 text-center">
+
+            <i class="bi bi-envelope-paper display-3 text-danger"></i>
+
+            <h4 class="mt-3">Contacto</h4>
+<p class="text-muted">
+
+    Envíanos tus dudas, comentarios o sugerencias.
+
+</p>
+
+            <p class="text-muted">
+
+                Envíanos tus dudas, comentarios o sugerencias.
+
+            </p>
+
+            <a href="contacto.php" class="btn btn-danger">
+
+                Contactar
+
+            </a>
+
+        </div>
 
     </div>
 
 </div>
 
-        <div class="col-md-4 mb-4">
+<div class="card p-5 text-center shadow">
 
-    <div class="card p-4 h-100 text-center">
+    <h2>
 
-        <i class="bi bi-people display-3 text-success"></i>
+        <i class="bi bi-stars text-warning"></i>
 
-        <h4 class="mt-3">Autores</h4>
+        Bienvenido a mi portal
 
-        <h2 class="text-success">
-            <?= $totalAutores ?>
-        </h2>
+    </h2>
 
-        <p class="text-muted">
-            Autores registrados en la biblioteca.
-        </p>
+    <p class="lead mb-0">
 
-        <a href="autores.php" class="btn btn-success">
-            Ver autores
-        </a>
+        Este sistema fue desarrollado utilizando
+        <strong>PHP, MySQL, PDO, HTML, CSS, JavaScript y Bootstrap</strong>
+        por <strong>Juan Burgos</strong> (Matrícula <strong>2024-1079</strong>).
 
-    </div>
+    </p>
 
 </div>
-
-        <div class="col-md-4 mb-4">
-
-    <div class="card p-4 h-100 text-center">
-
-        <i class="bi bi-envelope-paper display-3 text-danger"></i>
-
-        <h4 class="mt-3">Contacto</h4>
-
-        <h2 class="text-danger">
-            24/7
-        </h2>
-
-        <p class="text-muted">
-            Envíanos tus dudas, comentarios o sugerencias.
-        </p>
-
-        <a href="contacto.php" class="btn btn-danger">
-            Contactar
-        </a>
-
-    </div>
-
-</div>
-
-    </div>
-
-    <div class="card p-5 text-center">
-        <h2>
-            <i class="bi bi-stars text-warning"></i>
-            Bienvenido a mi portal
-        </h2>
-        <p class="lead mb-0">
-            Este sistema fue desarrollado utilizando <strong>PHP, MySQL, PDO, HTML, CSS, JavaScript y Bootstrap</strong> por <strong>Juan Burgos de matricula 2024-1079</strong>.
-        </p>
-    </div>
-
-</div>
-
-<?php include 'includes/footer.php'; ?>

@@ -49,7 +49,18 @@
                     </a>
                 </li>
 
-</a>
+                <li class="nav-item">
+
+    <a class="nav-link <?= in_array(basename($_SERVER['PHP_SELF']), ['comentarios.php']) ? 'active' : '' ?>"
+       href="comentarios.php">
+
+        <i class="bi bi-chat-left-text"></i>
+
+        Comentarios
+
+    </a>
+
+</li>
 
             </ul>
 
