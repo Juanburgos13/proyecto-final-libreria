@@ -36,14 +36,29 @@ include 'includes/navbar.php';
 
 <?php endif; ?>
 
+                    <?php if(isset($_GET['mensaje']) && $_GET['mensaje'] === 'error'): ?>
+
+<div class="alert alert-danger" role="alert">
+
+    <i class="bi bi-exclamation-triangle-fill"></i>
+
+    <?= isset($_GET['tipo']) && $_GET['tipo'] === 'validacion'
+        ? 'Completa todos los campos y verifica que el correo tenga un formato válido.'
+        : 'No fue posible enviar el mensaje. Inténtalo nuevamente.' ?>
+
+</div>
+
+<?php endif; ?>
+
                     <form action="guardar_contacto.php" method="POST">
 
                         <div class="mb-3">
 
-                            <label class="form-label">Nombre</label>
+                            <label for="nombre" class="form-label">Nombre</label>
 
                             <input
                                 type="text"
+                                id="nombre"
                                 name="nombre"
                                 class="form-control"
                                 required>
@@ -52,10 +67,11 @@ include 'includes/navbar.php';
 
                         <div class="mb-3">
 
-                            <label class="form-label">Correo</label>
+                            <label for="correo" class="form-label">Correo</label>
 
                             <input
                                 type="email"
+                                id="correo"
                                 name="correo"
                                 class="form-control"
                                 required>
@@ -64,10 +80,11 @@ include 'includes/navbar.php';
 
                         <div class="mb-3">
 
-                            <label class="form-label">Asunto</label>
+                            <label for="asunto" class="form-label">Asunto</label>
 
                             <input
                                 type="text"
+                                id="asunto"
                                 name="asunto"
                                 class="form-control"
                                 required>
@@ -76,10 +93,11 @@ include 'includes/navbar.php';
 
                         <div class="mb-3">
 
-                            <label class="form-label">Comentario</label>
+                            <label for="comentario" class="form-label">Comentario</label>
 
                             <textarea
                                 name="comentario"
+                                id="comentario"
                                 rows="5"
                                 class="form-control"
                                 required></textarea>
