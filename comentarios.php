@@ -43,77 +43,75 @@ include 'includes/navbar.php';
 
     </div>
 
-    <?php if($totalComentarios > 0): ?>
+    <?php if ($totalComentarios > 0): ?>
 
-    <div class="table-responsive">
+        <div class="table-responsive">
 
-        <table class="table table-hover table-bordered align-middle" id="tablaComentarios">
+            <table class="table table-hover table-bordered align-middle" id="tablaComentarios">
 
-            <thead class="table-dark">
+                <thead class="table-dark">
 
-                <tr>
+                    <tr>
 
-                    <th>Fecha</th>
-                    <th>Nombre</th>
-                    <th>Correo</th>
-                    <th>Asunto</th>
-                    <th>Comentario</th>
+                        <th>Fecha</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Asunto</th>
+                        <th>Comentario</th>
 
-                </tr>
+                    </tr>
 
-            </thead>
+                </thead>
 
-            <tbody>
+                <tbody>
 
-                <?php foreach($comentarios as $comentario): ?>
+                    <?php foreach ($comentarios as $comentario): ?>
 
-                <tr>
+                        <tr>
 
-                    <td>
+                            <td>
 
-                        <?= date('d/m/Y H:i', strtotime($comentario['fecha'])) ?>
+                                <?= date('d/m/Y H:i', strtotime($comentario['fecha'])) ?>
 
-                    </td>
+                            </td>
 
-                    <td>
+                            <td>
 
-                        <?= htmlspecialchars($comentario['nombre']) ?>
+                                <?= htmlspecialchars($comentario['nombre']) ?>
 
-                    </td>
+                            </td>
 
-                    <td>
+                            <td>
 
-    <a href="mailto:<?= htmlspecialchars($comentario['correo']) ?>">
+                                <a href="mailto:<?= htmlspecialchars($comentario['correo']) ?>">
 
-        <?= htmlspecialchars($comentario['correo']) ?>
+                                    <?= htmlspecialchars($comentario['correo']) ?>
 
-    </a>
+                                </a>
 
-</td>
+                            </td>
 
-                    <td>
+                            <td>
 
-                        <?= htmlspecialchars($comentario['asunto']) ?>
+                                <?= htmlspecialchars($comentario['asunto']) ?>
 
-                    </td>
+                            </td>
 
-                   <td>
+                            <td>
 
-    <?= strlen($comentario['comentario']) > 80
-        ? htmlspecialchars(substr($comentario['comentario'], 0, 80)) . "..."
-        : htmlspecialchars($comentario['comentario']) ?>
+                                <?= nl2br(htmlspecialchars($comentario['comentario'] ?? '')) ?>
 
-</td>
+                            </td>
 
-                </tr>
+                        </tr>
 
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
 
-            </tbody>
+                </tbody>
 
-        </table>
+            </table>
 
-    </div>
+        </div>
 
     <?php else: ?>
 
@@ -130,31 +128,29 @@ include 'includes/navbar.php';
 </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", function() {
 
-document.addEventListener("DOMContentLoaded", function () {
+        const buscador = document.getElementById("buscarComentario");
 
-    const buscador = document.getElementById("buscarComentario");
+        if (!buscador) return;
 
-    if(!buscador) return;
+        buscador.addEventListener("keyup", function() {
 
-    buscador.addEventListener("keyup", function(){
+            const texto = this.value.toLowerCase();
 
-        const texto = this.value.toLowerCase();
+            const filas = document.querySelectorAll("#tablaComentarios tbody tr");
 
-        const filas = document.querySelectorAll("#tablaComentarios tbody tr");
+            filas.forEach(fila => {
 
-        filas.forEach(fila => {
+                const contenido = fila.innerText.toLowerCase();
 
-            const contenido = fila.innerText.toLowerCase();
+                fila.style.display = contenido.includes(texto) ? "" : "none";
 
-            fila.style.display = contenido.includes(texto) ? "" : "none";
+            });
 
         });
 
     });
-
-});
-
 </script>
 
 <?php include 'includes/footer.php'; ?>
