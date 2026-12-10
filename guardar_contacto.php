@@ -5,58 +5,43 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-$nombre = $_POST["nombre"] ?? "";
-$correo = $_POST["correo"] ?? "";
-$asunto = $_POST["asunto"] ?? "";
-$comentario = $_POST["comentario"] ?? "";
+$campos = ["nombre", "correo", "asunto", "comentario"];
 
-if (
-    !is_string($nombre) ||
-    !is_string($correo) ||
-    !is_string($asunto) ||
-    !is_string($comentario)
-) {
-    header("Location: contacto.php?mensaje=error&tipo=validacion");
-    exit;
+foreach ($campos as $campo) {
+    if (!isset($_POST[$campo]) || !is_string($_POST[$campo]) || trim($_POST[$campo]) === "") {
+        header("Location: contacto.php?mensaje=error");
+        exit;
+    }
 }
 
-$nombre = trim($nombre);
-$correo = trim($correo);
-$asunto = trim($asunto);
-$comentario = trim($comentario);
+$nombre = trim($_POST["nombre"]);
+$correo = trim($_POST["correo"]);
+$asunto = trim($_POST["asunto"]);
+$comentario = trim($_POST["comentario"]);
 
-if (
-    $nombre === "" ||
-    $correo === "" ||
-    $asunto === "" ||
-    $comentario === "" ||
-    filter_var($correo, FILTER_VALIDATE_EMAIL) === false
-) {
-    header("Location: contacto.php?mensaje=error&tipo=validacion");
+if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+    header("Location: contacto.php?mensaje=error");
     exit;
 }
 
 require 'includes/conexion.php';
 
 try {
-    $sql = "INSERT INTO contacto
-            (correo, nombre, asunto, comentario)
-            VALUES
-            (:correo, :nombre, :asunto, :comentario)";
+    $sql = "INSERT INTO contacto (correo, nombre, asunto, comentario)
+            VALUES (:correo, :nombre, :asunto, :comentario)";
 
     $stmt = $conexion->prepare($sql);
-
     $stmt->execute([
-        ':correo' => $correo,
-        ':nombre' => $nombre,
-        ':asunto' => $asunto,
-        ':comentario' => $comentario
+        ":correo" => $correo,
+        ":nombre" => $nombre,
+        ":asunto" => $asunto,
+        ":comentario" => $comentario
     ]);
 
     header("Location: contacto.php?mensaje=ok");
-    exit;
 } catch (PDOException $e) {
-    error_log("Error al guardar mensaje de contacto: " . $e->getMessage());
-    header("Location: contacto.php?mensaje=error&tipo=envio");
-    exit;
+    error_log($e->getMessage());
+    header("Location: contacto.php?mensaje=error");
 }
+
+exit;

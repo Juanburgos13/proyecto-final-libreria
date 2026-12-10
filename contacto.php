@@ -38,14 +38,8 @@ include 'includes/navbar.php';
 
                     <?php if(isset($_GET['mensaje']) && $_GET['mensaje'] === 'error'): ?>
 
-<div class="alert alert-danger" role="alert">
-
-    <i class="bi bi-exclamation-triangle-fill"></i>
-
-    <?= isset($_GET['tipo']) && $_GET['tipo'] === 'validacion'
-        ? 'Completa todos los campos y verifica que el correo tenga un formato válido.'
-        : 'No fue posible enviar el mensaje. Inténtalo nuevamente.' ?>
-
+<div class="alert alert-danger">
+    No se pudo enviar el mensaje. Revisa los campos y vuelve a intentarlo.
 </div>
 
 <?php endif; ?>
