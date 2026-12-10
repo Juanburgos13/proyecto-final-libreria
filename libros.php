@@ -4,6 +4,10 @@ require 'includes/conexion.php';
 
 $sql = "SELECT * FROM titulos ORDER BY titulo";
 $libros = $conexion->query($sql)->fetchAll();
+$categorias = $conexion->query(
+    "SELECT DISTINCT tipo FROM titulos
+     WHERE tipo IS NOT NULL AND tipo <> '' ORDER BY tipo"
+)->fetchAll(PDO::FETCH_COLUMN);
 
 include 'includes/header.php';
 include 'includes/navbar.php';
@@ -25,23 +29,34 @@ include 'includes/navbar.php';
 
     </div>
 
-    <div class="row mb-4">
+    <div class="row mb-4 g-3">
 
         <div class="col-md-6">
-
+            <label for="buscarLibro" class="form-label">Buscar por título</label>
             <input
                 type="text"
                 id="buscarLibro"
                 class="form-control"
-                placeholder="Buscar por título o categoría...">
+                placeholder="Escribe un título">
+        </div>
 
+        <div class="col-md-6">
+            <label for="filtroCategoria" class="form-label">Filtrar por categoría</label>
+            <select id="filtroCategoria" class="form-select">
+                <option value="">Todas las categorías</option>
+                <?php foreach ($categorias as $categoria): ?>
+                    <option value="<?= htmlspecialchars(strtolower($categoria)) ?>">
+                        <?= htmlspecialchars($categoria) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
         </div>
 
     </div>
 
     <div class="row" id="contenedorLibros">
 
-        <?php foreach($libros as $libro): ?>
+        <?php foreach ($libros as $libro): ?>
 
             <div
                 class="col-lg-4 col-md-6 mb-4 libro-card"
@@ -78,7 +93,7 @@ include 'includes/navbar.php';
 
                             <strong>Precio:</strong>
 
-                            $<?= number_format($libro['precio'],2) ?>
+                            $<?= number_format($libro['precio'], 2) ?>
 
                         </p>
 
@@ -126,44 +141,41 @@ include 'includes/navbar.php';
 </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", function() {
 
-document.addEventListener("DOMContentLoaded", function () {
+        const buscador = document.getElementById("buscarLibro");
+        const filtroCategoria = document.getElementById("filtroCategoria");
+        const tarjetas = document.querySelectorAll(".libro-card");
+        const mensaje = document.getElementById("sinResultados");
 
-    const buscador = document.getElementById("buscarLibro");
-    const tarjetas = document.querySelectorAll(".libro-card");
-    const mensaje = document.getElementById("sinResultados");
+        function filtrarLibros() {
+            const texto = buscador.value.toLowerCase().trim();
+            const categoriaSeleccionada = filtroCategoria.value.toLowerCase();
+            let encontrados = 0;
 
-    buscador.addEventListener("keyup", function () {
+            tarjetas.forEach(function(tarjeta) {
+                const titulo = tarjeta.dataset.titulo;
+                const tipo = tarjeta.dataset.tipo;
+                const coincideTitulo = titulo.includes(texto);
+                const coincideCategoria =
+                    categoriaSeleccionada === "" ||
+                    tipo === categoriaSeleccionada;
 
-        const texto = this.value.toLowerCase().trim();
+                if (coincideTitulo && coincideCategoria) {
+                    tarjeta.style.display = "";
+                    encontrados++;
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
 
-        let encontrados = 0;
+            mensaje.style.display = encontrados === 0 ? "block" : "none";
+        }
 
-        tarjetas.forEach(function (tarjeta) {
-
-            const titulo = tarjeta.dataset.titulo;
-            const tipo = tarjeta.dataset.tipo;
-
-            if (titulo.includes(texto) || tipo.includes(texto)) {
-
-                tarjeta.style.display = "";
-
-                encontrados++;
-
-            } else {
-
-                tarjeta.style.display = "none";
-
-            }
-
-        });
-
-        mensaje.style.display = encontrados === 0 ? "block" : "none";
+        buscador.addEventListener("keyup", filtrarLibros);
+        filtroCategoria.addEventListener("change", filtrarLibros);
 
     });
-
-});
-
 </script>
 
 <?php include 'includes/footer.php'; ?>
