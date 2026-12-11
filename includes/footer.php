@@ -1,11 +1,11 @@
-<footer class="bg-dark text-white text-center py-4 mt-5">
+<footer class="bg-dark text-white text-center py-4 mt-auto">
 
     <div class="container">
 
         <p class="mb-0">
 
-            © <?php echo date("Y"); ?> Librería Online |
-            Proyecto Final PHP & MySQL
+             <?php echo date("Y"); ?> Librería Online |
+            Proyecto Final PHP & MySQL Anteriormente Programación Web y ahora P3 | <a href="
 
         </p>
 

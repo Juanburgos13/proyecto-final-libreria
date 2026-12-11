@@ -186,10 +186,13 @@ include 'includes/navbar.php';
 
     <p class="lead mb-0">
 
-        Este sistema fue desarrollado utilizando
-        <strong>PHP, MySQL, PDO, HTML, CSS, JavaScript y Bootstrap</strong>
-        por <strong>Juan Burgos</strong> (Matrícula <strong>2024-1079</strong>).
+        Este proyecto utiliza <strong>PHP, MySQL y PDO</strong> para el sistema,
+        junto con <strong>HTML, CSS, JavaScript y Bootstrap</strong> para la interfaz.
+        Las pruebas automatizadas usan una base temporal SQLite.
+        Desarrollado por <strong>Juan Burgos</strong> (Matrícula <strong>2024-1079</strong>).
 
     </p>
 
 </div>
+
+<?php include 'includes/footer.php'; ?>
