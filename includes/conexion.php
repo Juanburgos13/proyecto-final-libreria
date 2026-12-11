@@ -1,17 +1,27 @@
 <?php
 
-$host = "sql103.infinityfree.com";
-$baseDatos = "if0_42594150_libreria";
-$usuario = "if0_42594150";
-$contrasena = "ksXlhbYyOiFU";
+$host = "sql102.infinityfree.com";
+$baseDatos = "if0_43667338_Proyecto_Final_P3";
+$usuario = "if0_43667338";
+$contrasena = "6TtEscvTSZw1OIW";
 
 try {
 
-    $conexion = new PDO(
-        "mysql:host=$host;dbname=$baseDatos;charset=utf8",
-        $usuario,
-        $contrasena
-    );
+    if (getenv("APP_ENV") === "testing") {
+        $dsnPruebas = getenv("TEST_DATABASE_DSN");
+
+        if (!$dsnPruebas) {
+            throw new RuntimeException("Falta configurar la base de datos de pruebas.");
+        }
+
+        $conexion = new PDO($dsnPruebas);
+    } else {
+        $conexion = new PDO(
+            "mysql:host=$host;dbname=$baseDatos;charset=utf8",
+            $usuario,
+            $contrasena
+        );
+    }
 
     $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 

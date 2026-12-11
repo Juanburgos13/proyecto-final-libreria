@@ -1,0 +1,12 @@
+2026-12-11T02:57:16+00:00
+Resultado: 9 aprobados, 0 fallidos de 9 pruebas.
+
+APROBADO — Inicio muestra los datos y controles esperados
+APROBADO — Catálogo de libros muestra los datos y controles esperados
+APROBADO — Listado de autores muestra los datos y controles esperados
+APROBADO — Detalle de libro muestra los datos y controles esperados
+APROBADO — Detalle de autor muestra los datos y controles esperados
+APROBADO — Comentarios vacíos muestra los datos y controles esperados
+APROBADO — Formulario de contacto muestra los datos y controles esperados
+APROBADO — El formulario rechaza un correo inválido
+APROBADO — El formulario guarda y publica un comentario válido
